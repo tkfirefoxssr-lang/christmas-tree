@@ -116,6 +116,7 @@
   .memory:hover {
     box-shadow: 0 6px 26px rgba(255, 168, 216, 0.72);
   }
+  .memory.portrait img { aspect-ratio: 3 / 4; object-fit: contain; }
   .memory img {
     display: block; width: 100%; aspect-ratio: 1; object-fit: cover;
   }
@@ -2783,8 +2784,9 @@ window.ready = false;
       const x = tx * (1 - cloud) + hx * cloud;
       const y = ty * (1 - cloud) + hy * cloud;
       const baseSize = Math.min(82, Math.max(40, Math.min(vw, vh) * 0.085));
-      const size = baseSize * (0.78 + 0.28 * depth + cloud * 0.26);
-      const tilt = cloud * ((((i * 37) % 13) - 6) * 1.4);
+      const normalSize = baseSize * (0.78 + 0.28 * depth + cloud * 0.26);
+      const size = n === 1 ? normalSize * (1 - cloud) + Math.min(230, Math.min(vw, vh) * 0.27) * cloud : normalSize;
+      const tilt = n === 1 ? 0 : cloud * ((((i * 37) % 13) - 6) * 1.4);
 
       btn.style.width = size.toFixed(1) + 'px';
       btn.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%) rotate(${(Math.cos(a) * 5 * (1 - cloud) + tilt).toFixed(2)}deg)`;
@@ -3464,6 +3466,10 @@ window.ready = false;
     if (el) {
       try { restoreEmbedded(JSON.parse(el.textContent)); } catch {}
     } else {
+      if (!GIFT_CONFIG.demoMode) {
+        addPhoto('xbb', 'photo.jpg', 'photo.jpg');
+        photos[0].btn.classList.add('portrait');
+      }
       if (GIFT_CONFIG.demoMode) {
         for (let i = 1; i <= GIFT_CONFIG.placeholderCount; i++) {
           const label = 'pic' + i;
