@@ -315,41 +315,12 @@ SOFTWARE.
   .gallery-controls {display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;}
   #photoCount {font-size:13px;color:#e7c68a;}
   #moreControls{display:none;}
-  .portrait-layout #stage {position:fixed;left:50%;top:0;transform-origin:top center;z-index:0;}
-  .portrait-layout #wishArticle,.portrait-layout #demoSeaWish {
-    position:fixed;z-index:16;top:var(--scene-h);left:0;right:0;bottom:calc(74px + env(safe-area-inset-bottom,0px));
-    width:auto;max-width:none; padding:10px 17px 18px;overflow:auto;overscroll-behavior:contain;
-    background:linear-gradient(180deg,#1a1108dd,#100b05);text-align:center;visibility:hidden;pointer-events:none;
-    touch-action:pan-y; -webkit-overflow-scrolling:touch;scrollbar-width:thin;
-  }
-  .portrait-layout #wishArticle.show-panel,.portrait-layout #demoSeaWish.show-panel{visibility:visible;pointer-events:auto;}
-  .portrait-layout #wishArticle h2{font:italic 32px/1.1 Georgia,serif;margin:3px 0 0;}
-  .portrait-layout #wishArticle small{font:10px/1.3 Georgia,serif;margin:5px 0 8px;letter-spacing:.18em;}
-  .portrait-layout #wishArticle p{font:15px/1.45 KaiTi,serif;margin:8px 0;letter-spacing:.02em;}
-  .portrait-layout #wishArticle p .en{font:italic 12px/1.38 Georgia,serif;margin-top:3px;}
-  .portrait-layout #demoSignature {font-size:14px;margin:8px 0 0;}
-  .portrait-layout #demoSeaWish h3{font-size:28px;margin:2px 0 10px;}
-  .portrait-layout #demoSeaWish div {font:15px/1.5 KaiTi,serif;}
-  .portrait-layout #seaTranslation,.portrait-layout #endingNote{font:12px/1.45 Georgia,KaiTi,serif;margin:8px 0;}
-  .portrait-layout footer{bottom:max(8px,env(safe-area-inset-bottom));padding:0 6px;}
-  .portrait-layout #status{font-size:10px;max-width:96vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 auto 4px;min-height:12px;}
-  .portrait-layout .ctrl-bar{border-radius:18px;padding:5px;gap:4px;background:#25190cf0;max-width:100%;width:max-content;}
-  .portrait-layout footer button{font-size:12px;min-height:36px;padding:5px 9px;}
-  .portrait-layout #moreControls{display:inline-block;}
-  .portrait-layout footer:not(.controls-expanded) #hand,.portrait-layout footer:not(.controls-expanded) #handHide,
-  .portrait-layout footer:not(.controls-expanded) #add,.portrait-layout footer:not(.controls-expanded) #chooseMusic,
-  .portrait-layout footer:not(.controls-expanded) #pause,.portrait-layout footer:not(.controls-expanded) #reset{display:none;}
-  .portrait-layout #cover h1{font-size:clamp(34px,9vw,56px);max-width:92vw;}
-  .portrait-layout dialog{position:fixed;inset:0;max-width:100vw;max-height:100vh;width:100vw;height:100dvh;border:0;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
-  .portrait-layout dialog:not([open]){display:none;}
-  .portrait-layout dialog img{max-width:96vw;max-height:78dvh;}
-
 </style>
 </head>
 <body>
 <script type="application/json" id="embeddedData">{"photos":[{"name":"图片 1","thumb":"pic1.jpg","full":"pic1.jpg"},{"name":"图片 2","thumb":"pic2.jpg","full":"pic2.jpg"},{"name":"图片 3","thumb":"pic3.jpg","full":"pic3.jpg"},{"name":"图片 4","thumb":"pic4.jpg","full":"pic4.jpg"},{"name":"图片 5","thumb":"pic5.jpg","full":"pic5.jpg"},{"name":"图片 6","thumb":"pic6.jpg","full":"pic6.jpg"}],"demoPlaceholders":false}</script>
 <div id="stage">
-  <canvas id="gl" aria-label="可拖动旋转的3D粉色粒子圣诞树"></canvas>
+  <canvas id="gl" aria-label="可拖动旋转的3D琥珀鎏金粒子圣诞树"></canvas>
   <article id="wishArticle">
     <h2 id="demoWishTitle">Merry Christmas</h2>
     <small id="demoWishDate">DECEMBER · 25</small>
@@ -459,12 +430,8 @@ window.ready = false;
   if (!gl) { document.body.innerHTML = '<h1 style="color:#fff">WebGL2 required</h1>'; return; }
 
   // Output 1920x1080, Internal 1.5x Supersampled HDR Rendering (2880x1620) for razor-sharp master quality!
-  const handset = matchMedia('(pointer: coarse)').matches || Math.min(innerWidth,innerHeight) < 700;
-  const modest = handset && ((navigator.deviceMemory || 4) <= 4 || (navigator.hardwareConcurrency || 4) <= 4);
-  const W = handset ? (modest ? 960 : 1280) : 1920, H = W * 9 / 16;
-  const SW = handset ? W : 2400, SH = handset ? H : 1350;
-  const density = handset ? (modest ? 0.30 : 0.55) : 1.0;
-  let slowGpu = false, fpsAverage = 16.7, frameSamples = 0;
+  const W = 1920, H = 1080;
+  const SW = 2400, SH = 1350;
   canvas.width = W; canvas.height = H;
 
   // Deterministic PRNG
@@ -1911,7 +1878,7 @@ window.ready = false;
     const tierMaxR = treeProfileR(uTier);
     const branchCount = Math.max(9, Math.round(28 - uTier * 19));
     const tierWeight = Math.pow(1.0 - uTier * 0.76, 1.45);
-    const ptsPerBranch = Math.max(180, Math.round(4500 * tierWeight * density));
+    const ptsPerBranch = Math.max(720, Math.round(4500 * tierWeight));
     const tierY0 = baseY + uTier * treeH + 0.18 * (1.0 - uTier);
 
     for (let bIdx = 0; bIdx < branchCount; bIdx++) {
@@ -1991,7 +1958,7 @@ window.ready = false;
   }
 
   // Layer 1B: 108,000 丝绒粉金内芯，营造温润通透的珠宝层次
-  for (let i = 0; i < Math.round(108000 * density); i++) {
+  for (let i = 0; i < 108000; i++) {
     const u = Math.pow(rng(), 1.45) * 0.88 + 0.02;
     const maxAtU = treeProfileR(u);
     const rFrac = 0.14 + 0.60 * Math.sqrt(rng());
@@ -2016,7 +1983,7 @@ window.ready = false;
   // Layer 2 (Kind 1): 四股高定香槟金丝与珍珠白缎带花环
   for (let strand = 0; strand < 4; strand++) {
     const offset = strand * (Math.PI * 0.5);
-    const nPerStrand = Math.round(18000 * density);
+    const nPerStrand = 18000;
     for (let i = 0; i < nPerStrand; i++) {
       const u = i / nPerStrand;
       const turns = 4.2;
@@ -2612,11 +2579,6 @@ window.ready = false;
       shakeY += Math.cos(d * 68.0) * amp;
     }
 
-    if (portrait) {
-      // Center the tree and keep the wide star sea inside the visible crop.
-      if (seaMixVal < 0.01) lookX = 0;
-      fov = Math.min(77, fov + 6 + seaMixVal*8);
-    }
     radius /= treeZoom;
     const eye = [
       Math.sin(angle) * radius + lookX + shakeX,
@@ -2657,7 +2619,7 @@ window.ready = false;
     gl.disable(gl.BLEND);
     gl.viewport(0, 0, flareA.w, flareA.h);
     let cur = srcTex;
-    const steps = slowGpu || modest ? [1.1, 3.1, 7.2] : [1.1, 1.9, 3.1, 4.8, 7.2];
+    const steps = [1.1, 1.9, 3.1, 4.8, 7.2];
     for (let i = 0; i < steps.length; i++) {
       const dst = (i % 2 === 0) ? flareA : flareB;
       gl.bindFramebuffer(gl.FRAMEBUFFER, dst.fb);
@@ -2713,7 +2675,7 @@ window.ready = false;
   let pitch = 0.0;
   let drag = null;
   let lastNow = performance.now();
-  let stageScale = 1.0, portrait = false, stageHeight = 0, treeZoom = 1;
+  let stageScale = 1.0, treeZoom = 1;
   let stageRect = { left: 0, top: 0, width: 1920, height: 1080 };
 
   const photos = [];
@@ -2727,22 +2689,10 @@ window.ready = false;
 
   function fitStage() {
     const vw = innerWidth, vh = innerHeight;
-    portrait = vw < 850 && vh > vw;
-    document.body.classList.toggle('portrait-layout', portrait);
-    if (portrait) {
-      if (wishArticle.parentNode === stageEl) { document.body.append(wishArticle, seaWish); }
-      stageHeight = Math.min(vh * 0.48, vw * 1.12);
-      stageScale = stageHeight / 1080;
-      document.body.style.setProperty('--scene-h', stageHeight + 'px');
-      stageEl.style.transform = 'translateX(-50%) scale(' + stageScale + ')';
-      stageRect = { left:(vw-1920*stageScale)/2, top:0, width:1920*stageScale, height:stageHeight };
-    } else {
-      if (wishArticle.parentNode !== stageEl) stageEl.append(wishArticle, seaWish);
-      stageScale = Math.min(vw / 1920, vh / 1080);
-      const rw = 1920*stageScale, rh = 1080*stageScale;
-      stageEl.style.transform = 'scale(' + stageScale + ')';
-      stageRect = {left:(vw-rw)/2, top:(vh-rh)/2, width:rw, height:rh};
-    }
+    stageScale = Math.min(vw / 1920, vh / 1080);
+    const rw = 1920*stageScale, rh = 1080*stageScale;
+    stageEl.style.transform = 'scale(' + stageScale + ')';
+    stageRect = {left:(vw-rw)/2, top:(vh-rh)/2, width:rw, height:rh};
   }
   window.addEventListener('resize', fitStage);
   fitStage();
@@ -2808,9 +2758,9 @@ window.ready = false;
   function heartMetrics() {
     const vw = window.innerWidth, vh = window.innerHeight;
     return {
-      hs: portrait ? Math.min(vw*0.72/32, stageHeight*0.68/29) : Math.min(vw * 0.66 / 32, vh * 0.60 / 29),
+      hs: Math.min(vw * 0.66 / 32, vh * 0.60 / 29),
       hcx: vw * 0.5,
-      hcy: portrait ? stageHeight*0.5 : vh*0.47
+      hcy: vh*0.47
     };
   }
   function drawHeartLine(cloud, m) {
@@ -2887,7 +2837,7 @@ window.ready = false;
       const tilt = cloud * ((((i * 37) % 13) - 6) * 1.4);
 
       btn.style.width = size.toFixed(1) + 'px';
-      btn.style.transform = `translate(${(portrait ? clamp(x, size/2+5, vw-size/2-5) : x).toFixed(1)}px, ${(portrait ? clamp(y, size*0.67+5, stageHeight-size*0.67-5) : y).toFixed(1)}px) translate(-50%, -50%) rotate(${(Math.cos(a) * 5 * (1 - cloud) + tilt).toFixed(2)}deg)`;
+      btn.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -50%) rotate(${(Math.cos(a) * 5 * (1 - cloud) + tilt).toFixed(2)}deg)`;
       btn.style.zIndex = String(Math.round(10 + depth * 12));
     });
   }
@@ -2923,7 +2873,7 @@ window.ready = false;
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE);
 
-    if (t >= 3.95 && seaMix < 0.72 && !slowGpu && !modest) {
+    if (t >= 3.95 && seaMix < 0.72) {
       gl.useProgram(partProg);
       gl.bindVertexArray(pVAO);
       gl.uniformMatrix4fv(gl.getUniformLocation(partProg, 'uVP'), false, vp);
@@ -2953,8 +2903,8 @@ window.ready = false;
     gl.uniform1f(gl.getUniformLocation(partProg, 'uYaw'), yaw);
     gl.drawArrays(gl.POINTS, 0, count);
 
-    runBlur(sceneFBO.tex, bloomA, bloomB, bloomA.w, bloomA.h, slowGpu || modest ? 1 : 2, 0.72, 1.7, 1.7);
-    runBlur(bloomB.tex, bloomC, bloomD, bloomC.w, bloomC.h, slowGpu || modest ? 1 : 3, 0.0, 1.9, 1.9);
+    runBlur(sceneFBO.tex, bloomA, bloomB, bloomA.w, bloomA.h, 2, 0.72, 1.7, 1.7);
+    runBlur(bloomB.tex, bloomC, bloomD, bloomC.w, bloomC.h, 3, 0.0, 1.9, 1.9);
     const flareTex = runAnamorphicFlare(sceneFBO.tex);
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -3604,13 +3554,7 @@ window.ready = false;
   })();
 
   function tick(now) {
-    const elapsed = now-lastNow;
-    if (active && !paused && elapsed < 300) {
-      fpsAverage = 0.95 * fpsAverage + 0.05 * elapsed;
-      if (++frameSamples > 50 && fpsAverage > 40) slowGpu = true;
-      if (frameSamples > 130 && fpsAverage < 22) slowGpu = false;
-    }
-    const dt = Math.min(elapsed / 1000.0, 0.12);
+    const dt = Math.min((now - lastNow) / 1000.0, 0.05);
     lastNow = now;
     if (active) {
       if (!paused) {
