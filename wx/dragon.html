@@ -2854,6 +2854,7 @@ window.ready = false;
       gl.drawArrays(gl.POINTS, 0, count);
     }
 
+    if (seaMix < 0.97) {
     gl.useProgram(partProg);
     gl.bindVertexArray(pVAO);
     gl.uniformMatrix4fv(gl.getUniformLocation(partProg, 'uVP'), false, vp);
@@ -2868,6 +2869,7 @@ window.ready = false;
     gl.uniform1f(gl.getUniformLocation(partProg, 'uYaw'), yaw);
     gl.drawArrays(gl.POINTS, 0, count);
 
+    }
     drawDragon(vp,t,clk,seaMix);
 
     runBlur(sceneFBO.tex, bloomA, bloomB, bloomA.w, bloomA.h, 2, 0.72, 1.7, 1.7);
@@ -3521,6 +3523,7 @@ window.ready = false;
   })();
 
   function tick(now) {
+    const transitionDt = Math.min(Math.max(0,(now-lastNow)/1000),0.40);
     const dt = Math.min((now - lastNow) / 1000.0, 0.05);
     lastNow = now;
     if (active) {
@@ -3534,8 +3537,8 @@ window.ready = false;
           yawVel *= Math.exp(-dt * 4.2);
         }
         scatterMix += ((spread ? 1.0 : 0.0) - scatterMix) * (1.0 - Math.exp(-dt * 2.8));
-        seaMix += ((sea ? 1.0 : 0.0) - seaMix) * (1.0 - Math.exp(-dt * 2.2));
-        seaScale += (targetScale - seaScale) * (1.0 - Math.exp(-dt * 6.0));
+        seaMix += ((sea ? 1.0 : 0.0) - seaMix) * (1.0 - Math.exp(-transitionDt * 2.2));
+        seaScale += (targetScale - seaScale) * (1.0 - Math.exp(-transitionDt * 6.0));
       }
       window.render(introTime, clock);
     }
