@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>挽巷 · 祥龙降世 V3 动态小样</title>
+<style>
+:root{color-scheme:dark;--gold:#efc47d;--ink:#0a0706}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050304;color:#f2d5a4;font-family:Georgia,"Microsoft YaHei",serif}
+#scene{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 62% 48%,#26140f 0,#130a08 35%,#050304 78%);}
+#stars,#fx,#art{position:absolute;inset:0;width:100%;height:100%;display:block}#stars{z-index:1}#art{z-index:2}#fx{z-index:3;pointer-events:none}
+.vignette{position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse at 55% 45%,transparent 30%,#05030442 76%,#050304c9 100%)}
+header{position:absolute;top:36px;left:42px;z-index:5;display:flex;align-items:center;gap:12px;color:#d7af75;font-size:12px;letter-spacing:.19em}.mark{width:22px;height:22px;border:1px solid #d7af75;transform:rotate(45deg);display:grid;place-items:center}.mark i{display:block;width:6px;height:6px;background:#f5d393;box-shadow:0 0 16px #ffc66d}
+#caption{position:absolute;left:6%;top:26%;z-index:5;width:min(32%,500px);transition:opacity .7s;pointer-events:none;text-shadow:0 2px 24px #050304}
+#chapter{font-size:12px;letter-spacing:.32em;color:#d8aa6c;margin:0 0 18px}
+h1{margin:0;font-weight:400;letter-spacing:.17em;font-size:clamp(28px,4.3vw,82px);line-height:1.2;color:#fff0ce}
+#english{font-style:italic;font-size:clamp(15px,2vw,34px);color:#ce9b59;margin:14px 0 23px}
+#line{height:1px;background:linear-gradient(90deg,#d3a467,transparent);width:140px;margin-bottom:20px}
+#sub{font-family:"Microsoft YaHei",sans-serif;font-size:clamp(12px,1.25vw,18px);line-height:1.9;color:#e3cbb0;margin:0}
+#cover{position:absolute;inset:0;display:grid;place-content:center;text-align:center;z-index:10;background:radial-gradient(ellipse at 50% 48%,#1c0b08ef,#050304fc 68%);transition:opacity .65s;gap:16px}
+#cover.hidden{opacity:0;pointer-events:none}
+#cover h2{font:400 clamp(40px,6.8vw,100px)/1.1 Georgia,"Microsoft YaHei",serif;margin:0;letter-spacing:.15em;color:#ffe9bd;text-shadow:0 0 30px #b77036aa}
+#cover p{font-size:14px;letter-spacing:.24em;color:#bd915c;margin:0}
+#cover .lead{font-size:16px;letter-spacing:.08em;color:#d7b681;margin:4px 0 18px}
+button{appearance:none;background:#21120ee0;color:#f6d8a9;border:1px solid #a3713970;border-radius:999px;padding:10px 18px;font:13px "Microsoft YaHei",sans-serif;cursor:pointer;white-space:nowrap;transition:all .2s}
+button:hover,button:focus-visible{border-color:#f3c677;background:#472817;outline:none}button.selected{border-color:#f2c47b;background:#63361b;color:#ffedca}
+#start{justify-self:center;font-size:15px;letter-spacing:.12em;padding:14px 26px}
+#controls{position:absolute;z-index:6;bottom:24px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:#120a09d9;padding:8px 12px;border:1px solid #ac763c44;border-radius:28px;box-shadow:0 5px 28px #0007;max-width:96vw;flex-wrap:wrap;justify-content:center}
+#controls[hidden]{display:none}#progress{position:absolute;bottom:0;height:2px;left:0;width:0;background:linear-gradient(90deg,#9c3d28,#ffdb92);z-index:5}
+#loading{position:absolute;z-index:15;top:50%;left:50%;transform:translate(-50%,-50%);background:#160b08;padding:16px 20px;color:#e5c396;border:1px solid #996339;font-size:14px;border-radius:10px}
+#hint{position:absolute;right:36px;top:35px;z-index:5;font:12px "Microsoft YaHei";color:#ccad89}
+@media (max-width:900px){header{left:20px;top:20px}#caption{left:4%;width:35%}#hint{display:none}#controls{bottom:14px;gap:5px}button{font-size:12px;padding:8px 12px}}
+</style></head>
+<body>
+<main id="scene">
+ <canvas id="stars" aria-hidden="true"></canvas><canvas id="art" aria-label="2.5D动态祥龙"></canvas><canvas id="fx" aria-hidden="true"></canvas><div class="vignette"></div>
+ <header><span class="mark"><i></i></span>挽巷 · 祥龙 V3</header>
+ <div id="hint">鼠标移动 · 视差观赏　滚轮 · 缩放</div>
+ <section id="caption"><p id="chapter">CHAPTER 01</p><h1 id="cn">神龙苏醒</h1><p id="english">Awakening</p><div id="line"></div><p id="sub">星辰沉寂，鎏金初现。</p></section>
+ <div id="controls" hidden><button id="replay">重播入场</button><button id="skip">完整祥龙</button><button id="pause">暂停</button><button data-color="red" class="selected">赤金</button><button data-color="gold">鎏金</button><button data-color="blue">银蓝</button><button data-color="violet">紫曜</button><button data-color="rainbow">幻彩</button></div>
+ <div id="progress"></div>
+ <div id="cover"><p>WANXIANG · CHRISTMAS 2026</p><h2>祥龙降世</h2><p class="lead">Rise of the Golden Dragon</p><button id="start">唤醒祥龙 ✧</button><p style="font-size:11px;letter-spacing:.08em">独立动态小样 · 仅测试视觉与动作</p></div>
+ <div id="loading">加载祥龙原画…</div>
+</main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), art=$('#art'), star=$('#stars'), fx=$('#fx');
+const a=art.getContext('2d'), b=star.getContext('2d'), f=fx.getContext('2d');
+const dragon=new Image(); dragon.src='dragon-v3.webp'; 
+const smooth=(a,b,x)=>{let t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+const mix=(a,b,t)=>a+(b-a)*t;
+let W=0,H=0,dpr=1, ready=false, began=false, paused=false, skip=false, t=0, last=performance.now(), px=0,py=0,tx=0,ty=0,zoom=1,choice='red';
+let seed=8241;const rand=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+const stars=Array.from({length:280},()=>({x:rand(),y:rand(),s:.35+Math.pow(rand(),4)*2.5,p:rand()*6.28,v:.05+rand()*.2}));
+const sparks=Array.from({length:180},()=>({a:rand()*6.28,r:.3+rand()*.7,p:rand()*6.28,s:.5+Math.pow(rand(),3)*2.1}));
+const chapters=[{at:0,n:'神龙苏醒',e:'Awakening',s:'星辰沉寂，鎏金初现。'},{at:3.1,n:'祥龙现世',e:'The Dragon Revealed',s:'金鳞映光，云间惊鸿。'},{at:7.5,n:'乘风而起',e:'Rise Through the Stars',s:'愿你扶摇而上，所愿皆成。'},{at:12,n:'万事胜意',e:'A Golden Christmas',s:'愿你往后的日子，越来越帅、快乐且富裕。\nFrom xhl'}];
+let chapter=-1;
+function resize(){W=innerWidth;H=innerHeight;dpr=Math.min(devicePixelRatio||1,1.45,Math.sqrt(2200000/(W*H)));for(const c of [art,star,fx]){c.width=Math.round(W*dpr);c.height=Math.round(H*dpr);c.style.width=W+'px';c.style.height=H+'px'}for(const c of [a,b,f])c.setTransform(dpr,0,0,dpr,0,0)}
+resize();addEventListener('resize',resize);
+function setChapter(n){if(n===chapter)return;chapter=n;const q=chapters[n];$('#chapter').textContent='0'+(n+1)+' · 祥龙';$('#cn').textContent=q.n;$('#english').textContent=q.e;$('#sub').textContent=q.s;$('#sub').style.whiteSpace='pre-line'}
+function start(){if(!ready)return;began=true;paused=false;skip=false;t=0;zoom=1;last=performance.now();$('#cover').classList.add('hidden');$('#controls').hidden=false;$('#pause').textContent='暂停';setChapter(0)}
+dragon.onload=()=>{ready=true;$('#loading').hidden=true};dragon.onerror=()=>{$('#loading').textContent='祥龙素材未加载，请刷新后重试。'};
+$('#start').onclick=start;$('#replay').onclick=start;$('#skip').onclick=()=>{skip=true;t=13;paused=false;setChapter(3);$('#pause').textContent='暂停'};
+$('#pause').onclick=()=>{paused=!paused;$('#pause').textContent=paused?'继续':'暂停'};
+document.querySelectorAll('[data-color]').forEach(btn=>btn.onclick=()=>{choice=btn.dataset.color;document.querySelectorAll('[data-color]').forEach(b=>b.classList.toggle('selected',b===btn))});
+addEventListener('pointermove',e=>{tx=(e.clientX/W-.5)*2;ty=(e.clientY/H-.5)*2});addEventListener('wheel',e=>{if(began)zoom=Math.max(.78,Math.min(1.35,zoom-e.deltaY*.00055))},{passive:true});
+function hue(clock){return choice==='gold'?'hue-rotate(22deg) saturate(.82)':choice==='blue'?'hue-rotate(172deg) saturate(.8)':choice==='violet'?'hue-rotate(252deg) saturate(.85)':choice==='rainbow'?'hue-rotate('+((clock*22)%360)+'deg) saturate(1.2)':'none'}
+function background(clock,energy){
+ b.clearRect(0,0,W,H);
+ for(const s of stars){const x=s.x*W+px*s.s*7,y=s.y*H+py*s.s*6;const z=.24+.48*(.5+.5*Math.sin(clock*(.55+s.v)+s.p));b.fillStyle='rgba(255,211,151,'+z+')';b.beginPath();b.arc(x,y,s.s,0,6.283);b.fill()}
+ // low-cost, moving celestial haze, no raymarching
+ const cx=W*.67+Math.sin(clock*.12)*W*.04,cy=H*.48;
+ const g=b.createRadialGradient(cx,cy,0,cx,cy,Math.max(W,H)*.52);g.addColorStop(0,'rgba(150,61,23,'+(.12+energy*.16)+')');g.addColorStop(.45,'rgba(65,35,16,.09)');g.addColorStop(1,'rgba(0,0,0,0)');b.fillStyle=g;b.fillRect(0,0,W,H);
+}
+function renderDragon(clock){
+ a.clearRect(0,0,W,H);if(!ready||!began)return;
+ const fade=smooth(.25,2.7,t), pan=smooth(1.25,6.9,t), flight=smooth(7.0,11.7,t);
+ let width=Math.min(W*.54,H*1.28), height=width*dragon.naturalHeight/dragon.naturalWidth;
+ if(height>H*.88){height=H*.88;width=height*dragon.naturalWidth/dragon.naturalHeight}
+ // A deliberately close crop during the wake-up, then pull back to show the full silhouette.
+ const cameraScale=mix(1.62,1,pan)*zoom;
+ const cx=mix(W*.61,W*.70,pan)+Math.sin(clock*.64)*W*.012+Math.sin(flight*Math.PI)*W*.04+px*W*.009;
+ const cy=mix(H*.55,H*.48,pan)+Math.sin(clock*.80)*H*.012+py*H*.014-Math.sin(flight*Math.PI)*H*.10;
+ a.save();a.translate(cx,cy);a.rotate(mix(-.13,0,pan)+Math.sin(clock*.42)*.035-Math.sin(flight*Math.PI)*.069);a.scale(cameraScale,cameraScale);
+ a.globalAlpha=fade; const currentHue=hue(clock); if(art.style.filter!==currentHue)art.style.filter=currentHue;
+ // Entire illustration is kept coherent. Narrow slices provide a small continuous
+ // tail/body wave without cutting the character into obviously articulated pieces.
+ const iw=dragon.naturalWidth,ih=dragon.naturalHeight, bands=18;
+ for(let i=0;i<bands;i++){
+   const sx=iw*i/bands,sw=iw/bands+1.4,dx=-width/2+width*i/bands;
+   const envelope=Math.sin(i/(bands-1)*Math.PI)*.8;
+   const wave=Math.sin(clock*1.8-i*.4)*height*.0038*envelope;
+   a.drawImage(dragon,sx,0,Math.min(sw,iw-sx),ih,dx,-height/2+wave,Math.min(sw,iw-sx)*width/iw,height);
+ }
+ a.restore();
+}
+function effects(clock){
+ f.clearRect(0,0,W,H);if(!began)return;
+ const cx=W*.70,cy=H*.48, reveal=smooth(.8,4,t),gate=smooth(7,10.5,t);
+ f.globalCompositeOperation='lighter';
+ for(const s of sparks){
+   const theta=s.a+clock*(.13+.05*s.r),radius=(.21+.11*Math.sin(s.p))*H*s.r;
+   const x=cx+Math.cos(theta)*radius*1.8 + Math.sin(clock*.70+s.p)*22+px*9;
+   const y=cy+Math.sin(theta)*radius*.96+Math.sin(clock*.8+s.p)*14+py*9;
+   f.fillStyle='rgba(255,195,96,'+(.08+.52*reveal*(.5+.5*Math.sin(clock*1.4+s.p)))+')';
+   f.beginPath();f.arc(x,y,s.s,0,6.283);f.fill();
+ }
+ // A brief luminous arc trails behind the reveal, with a taper rather than static glitter.
+ if(t>6.8&&t<12.1){for(let j=0;j<3;j++){f.beginPath();f.strokeStyle='rgba(255,177,79,'+(.12+gate*.14)/(j+1)+')';f.lineWidth=1.2+j*.7;for(let i=0;i<100;i++){const q=i/99,ang=clock*.55+q*3.15+j*.16;const r=(.19+q*.22)*H;const x=cx+Math.cos(ang)*r*1.46,y=cy+Math.sin(ang)*r*.66;i?f.lineTo(x,y):f.moveTo(x,y)}f.stroke()}}
+ f.globalCompositeOperation='source-over';
+}
+function tick(now){const dt=Math.min(.08,(now-last)/1000);last=now;if(began&&!paused){t+=dt;px=mix(px,tx,.05);py=mix(py,ty,.05)}
+ const clock=t; background(clock,began?smooth(0,6,t):0);renderDragon(clock);effects(clock);
+ if(began){let n=0;chapters.forEach((q,i)=>{if(t>=q.at)n=i});setChapter(n);$('#progress').style.width=Math.min(100,t/13*100)+'%'}
+ requestAnimationFrame(tick)}
+requestAnimationFrame(tick);
+</script></body></html>
